@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap");
+
+:root {
+  --cream: #f5ecd8;
+  --terracotta: #b54d34;
+  --mustard: #e7b65e;
+  --forest: #353e35;
+  --paper: #fff9ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--forest);
+  font-family: "DM Sans", sans-serif;
+}
+
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--forest);
+}
+
+.navbar h1 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--terracotta);
+  font-size: 32px;
+}
+
+.navbar span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.hero h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(40px, 7vw, 72px);
+  margin: 15px 0;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--terracotta);
+}
+
+.ticket,
+.results {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 30px;
+  background: var(--paper);
+  border: 2px solid var(--forest);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--mustard);
+}
+
+.ticket h3,
+.results h3 {
+  color: var(--terracotta);
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed var(--forest);
+  margin: 20px 0;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+
+select {
+  width: 100%;
+  padding: 14px;
+  background: var(--cream);
+  border: 1px solid var(--forest);
+  border-radius: 5px;
+  color: var(--forest);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  background: var(--terracotta);
+  color: var(--paper);
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--forest);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.arrival {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px dashed var(--forest);
+  padding: 15px 0;
+}
+
+.arrival h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+}
+
+.arrival p {
+  font-size: 12px;
+}
+
+.arrival strong {
+  color: var(--terracotta);
+  font-size: 25px;
+  white-space: nowrap;
+}
+
+.error {
+  color: #a32d20;
+}
+
+footer {
+  text-align: center;
+  margin: 45px 0 15px;
+  font-size: 13px;
+}
