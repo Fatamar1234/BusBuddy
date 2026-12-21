@@ -76,25 +76,17 @@ function App() {
   return (
     <div className="app">
       <nav className="navbar">
-        <h1>BusBuddy!</h1>
-        <span>EST. 2026 · NYC</span>
+        <h1>Life moves.So should you.</h1>
       </nav>
 
       <section className="hero">
-        <p className="subtitle">YOUR DAILY COMMUTE COMPANION</p>
-
-        <h2>
-          Life moves.
-          <br />
-          So should you.
-        </h2>
+        <h2>BUSBUDDY!</h2>
 
         <p>A little less waiting. A little more living.</p>
       </section>
 
       <section className="ticket">
         <h3>YOUR DAILY COMMUTE TICKET</h3>
-        <hr />
 
         <label htmlFor="route">Select your bus</label>
 
@@ -112,7 +104,7 @@ function App() {
             setError("");
           }}
         >
-          <option value="">Choose a bus</option>
+          <option value=""></option>
 
           {routes.map((bus) => (
             <option key={bus.id} value={bus.id}>
@@ -133,7 +125,7 @@ function App() {
             setSearched(false);
           }}
         >
-          <option value="">Choose a stop</option>
+          <option value=""></option>
 
           {stops.map((busStop) => (
             <option key={busStop.id} value={busStop.code}>
@@ -151,7 +143,7 @@ function App() {
             setDestinationStop(e.target.value);
           }}
         >
-          <option value="">Choose your destination stop</option>
+          <option value=""></option>
 
           {stops
             .filter((busStop) => busStop.code !== stop)

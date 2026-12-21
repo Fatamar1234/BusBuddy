@@ -20,6 +20,7 @@ const transporter = nodemailer.createTransport({
 async function sendEmail(subject, message) {
   await transporter.sendMail({
     from: process.env.GMAIL_USER,
+    // I am the recipient of the email, so I am going to use my own email address, but you can change it to any email address you want
     to: process.env.GMAIL_RECIPIENT || process.env.GMAIL_USER,
     subject: subject,
     text: message,
@@ -48,11 +49,6 @@ app.get("/arrivals", async (req, res) => {
     // Get the stop and route from the request
     const stopCode = req.query.stop;
     const route = req.query.route;
-
-    // Debugging
-    console.log("Query:", req.query);
-    console.log("Route:", route);
-    console.log("Stop:", stopCode);
 
     // Check if the user provided a stop and route
     if (!stopCode || !route) {
@@ -125,8 +121,6 @@ app.get("/bus", async (req, res) => {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(10000),
     });
-
-    console.log("MTA responded:", response.status);
 
     if (!response.ok) {
       return res.status(502).json({
@@ -213,6 +207,7 @@ app.post("/plan-commute", async (req, res) => {
 
     const minute = 60000;
     const buffer = 2;
+    const demoMode = true;
 
     const deadline = new Date(desiredArrival).getTime();
 
@@ -306,8 +301,23 @@ app.post("/plan-commute", async (req, res) => {
     // Select the earliest suitable bus
     possibleBuses.sort((a, b) => a.busArrival - b.busArrival);
 
-    const selectedBus = possibleBuses[0];
+    let selectedBus = possibleBuses[0];
 
+    if (!selectedBus && demoMode) {
+      const readyTime = Date.now() + 5000;
+      const leaveTime = readyTime + preparationTime * minute;
+      const busArrival = leaveTime + (walkingTime + buffer) * minute;
+
+      selectedBus = {
+        readyTime,
+        leaveTime,
+        busArrival,
+        destinationArrival: busArrival + busRideTime * minute,
+        simulated: true,
+      };
+
+      console.log("DEMO MODE: Using simulated bus arrival");
+    }
     if (!selectedBus) {
       return res.status(409).json({
         error:
@@ -315,39 +325,31 @@ app.post("/plan-commute", async (req, res) => {
       });
     }
 
-    // Cancel previously scheduled reminders
+    // Cancel previously scheduled reminders// Cancel previously scheduled reminders
     for (const timer of reminderTimers) {
       clearTimeout(timer);
     }
 
     reminderTimers = [];
 
-    // Schedule the get-ready email
+    // Schedule the preparation reminder
     const readyTimer = setTimeout(
-      async () => {
-        try {
-          await sendEmail(
-            "BusBuddy - Time to get ready!",
-            "Good morning! It's time to prepare for your commute.",
-          );
-        } catch (error) {
-          console.log("Email failed:", error.message);
-        }
+      () => {
+        sendEmail(
+          "Time to get ready!",
+          "It's time to prepare for your commute.",
+        ).catch(console.error);
       },
       Math.max(0, selectedBus.readyTime - Date.now()),
     );
 
-    // Schedule the leave-home email
+    // Schedule the departure reminder
     const leaveTimer = setTimeout(
-      async () => {
-        try {
-          await sendEmail(
-            "BusBuddy - Time to leave home!",
-            "Your bus is approaching. Head to your bus stop!",
-          );
-        } catch (error) {
-          console.log("Email failed:", error.message);
-        }
+      () => {
+        sendEmail(
+          "Time to leave!",
+          "It's time to walk to your bus stop.",
+        ).catch(console.error);
       },
       Math.max(0, selectedBus.leaveTime - Date.now()),
     );

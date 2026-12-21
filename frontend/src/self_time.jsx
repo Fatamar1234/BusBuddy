@@ -120,7 +120,7 @@ function DepartureAssistant({ route, stop, destinationStop }) {
 
           <hr />
 
-          <p>{plan.minutesEarly} minutes ahead of schedule.</p>
+          <p>{plan.minutesEarly} minutes in schedule.</p>
           <strong>Both email reminders are scheduled!</strong>
         </div>
       )}
@@ -129,3 +129,4 @@ function DepartureAssistant({ route, stop, destinationStop }) {
 }
 
 export default DepartureAssistant;
+//older version
