@@ -111,7 +111,11 @@ function DepartureAssistant({ route, stop, destinationStop }) {
 
       {plan && (
         <div className="departure-countdown">
-          <h3>YOU'RE ON TRACK!</h3>
+          <h3>
+            {plan.minutesEarly < 0
+              ? "YOU MAY BE RUNNING LATE!"
+              : "YOU'RE ON TRACK!"}
+          </h3>
 
           <p>Get ready: {formatTime(plan.readyTime)}</p>
           <p>Leave home: {formatTime(plan.leaveTime)}</p>
@@ -120,7 +124,13 @@ function DepartureAssistant({ route, stop, destinationStop }) {
 
           <hr />
 
-          <p>{plan.minutesEarly} minutes in schedule.</p>
+          <p>
+            {plan.minutesEarly < 0
+              ? `${Math.abs(plan.minutesEarly)} minutes late.`
+              : plan.minutesEarly === 0
+                ? "Arriving on time."
+                : `${plan.minutesEarly} minutes ahead of schedule.`}
+          </p>
           <strong>Both email reminders are scheduled!</strong>
         </div>
       )}
