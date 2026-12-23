@@ -16,7 +16,7 @@ As for the backend, I used Node.js and Express.js
 
 As for the API, I used MTA Bus Time API, and SIRI Stop Monitoring. To get your own API code, go to https://register.developer.obanyc.com/, and it will immediately give you one, and you can put it in your env. file
 
-To connect my Gmail, I used Nodemailer. To use that, I used  https://myaccount.google.com/apppasswords, which basically gets you a code that helps you connect your email. You put that in the same env. file as the API and keep that file secured; otherwise, your Gmail and the MTA code specific to you can be exposed. 
+To connect my Gmail, I used Nodemailer. To use that, I used  https://myaccount.google.com/apppasswords, which basically gets you a code that helps you connect your email. You put that in the same .env file as the API and keep that file secured; otherwise, your Gmail and the MTA code specific to you can be exposed. 
 
 How does the application works?
 1. The user selects a bus route, departure stop, and destination stop.
@@ -27,5 +27,10 @@ How does the application works?
 
 
 
+How to set up the .env file:
+MTA_API =api
+user_sending=email
+gmail_app_code=code
+recipient=email_of_your_choice
 
 
