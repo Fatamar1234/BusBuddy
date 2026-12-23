@@ -40,7 +40,7 @@ gmail_app_code=code
 
 recipient=email_of_your_choice
 
-Enter the Google App Password without spaces. The recipient email is optional and defaults to the sender's email address.
+Enter the codes without any spaces.
 
 For security purposes, keep your `.env` file private and never upload it to GitHub.
 
