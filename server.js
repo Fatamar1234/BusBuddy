@@ -12,16 +12,16 @@ app.use(express.json());
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD,
+    user: process.env.gmail,
+    pass: process.env.password,
   },
 });
 
 async function sendEmail(subject, message) {
   await transporter.sendMail({
-    from: process.env.GMAIL_USER,
+    from: process.env.gmail,
     // I am the recipient of the email, so I am going to use my own email address, but you can change it to any email address you want
-    to: process.env.GMAIL_RECIPIENT || process.env.GMAIL_USER,
+    to: process.env.reciept || process.env.gmail,
     subject: subject,
     text: message,
   });
@@ -29,7 +29,7 @@ async function sendEmail(subject, message) {
 }
 
 // this gets the variable that we have in the .env file, it is the MTA_API_KEY variable that we have
-const API_KEY = process.env.MTA_API_KEY;
+const API_KEY = process.env.MTA;
 // in the documentation of the MTA API, it says that the base url is https://bustime-classic.mta.info/api/where, so we are going to use that as the base url for our requests
 const BASE_URL = "https://bustime-classic.mta.info/api/where";
 // siri is a protocol that allows us to get real-time information about the buses, we are going to use it to get the arrivals of the buses
